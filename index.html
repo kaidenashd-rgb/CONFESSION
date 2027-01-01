@@ -1,1 +1,338 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitty's POV ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Patrick+Hand&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5eee3;
+  color: #594b45;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 30px 22px;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 500;
+  margin: 10px;
+}
+
+.subtitle {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.5rem;
+  color: #bd8791;
+}
+
+.envelope {
+  font-size: 65px;
+  margin: 25px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  border: 1px solid #d8b5b4;
+  background: #f8e8e7;
+  color: #74575a;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: #efd5d5;
+  transform: translateY(-2px);
+}
+
+.pin-display {
+  font-size: 2rem;
+  letter-spacing: 15px;
+  margin: 25px 0;
+  min-height: 45px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 65px);
+  gap: 12px;
+  justify-content: center;
+}
+
+.keypad button {
+  width: 65px;
+  height: 55px;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.message {
+  max-width: 550px;
+  font-size: 1.4rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.button-row {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#letterScreen {
+  justify-content: flex-start;
+  padding-top: 65px;
+  padding-bottom: 80px;
+}
+
+.paper {
+  width: min(100%, 650px);
+  padding: clamp(25px, 6vw, 55px);
+  background: #fffaf0;
+  border: 1px solid #e7d9c6;
+  box-shadow: 0 8px 30px rgba(91, 70, 55, 0.08);
+  text-align: left;
+}
+
+.paper h2 {
+  text-align: center;
+  font-weight: 500;
+  font-size: 2rem;
+  margin-top: 0;
+  color: #9d7477;
+}
+
+.letter-paragraph {
+  font-size: 1.35rem;
+  line-height: 1.8;
+  margin: 25px 0;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-paragraph.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#endingScreen p {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  color: #9d7477;
+}
+
+.music-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening -->
+<section id="openingScreen" class="screen active">
+  <h1>Kitty's POV</h1>
+  <div class="subtitle">hehe ♡</div>
+  <div class="envelope">✉️</div>
+  <button onclick="showScreen('pinScreen')">open me ♡</button>
+</section>
+
+<!-- PIN -->
+<section id="pinScreen" class="screen">
+  <h1>just a little something...</h1>
+  <div class="subtitle">enter the pin ♡</div>
+  <div id="pinDisplay" class="pin-display"></div>
+
+  <div class="keypad">
+    <button onclick="pressNumber('1')">1</button>
+    <button onclick="pressNumber('2')">2</button>
+    <button onclick="pressNumber('3')">3</button>
+    <button onclick="pressNumber('4')">4</button>
+    <button onclick="pressNumber('5')">5</button>
+    <button onclick="pressNumber('6')">6</button>
+    <button onclick="pressNumber('7')">7</button>
+    <button onclick="pressNumber('8')">8</button>
+    <button onclick="pressNumber('9')">9</button>
+    <button onclick="clearPin()">⌫</button>
+    <button onclick="pressNumber('0')">0</button>
+    <button onclick="checkPin()">♡</button>
+  </div>
+  <p id="pinError" class="subtitle"></p>
+</section>
+
+<!-- Intro message -->
+<section id="messageScreen" class="screen">
+  <p class="message">
+    hi bunnyyy it’s me again hehe so let me start off i think it would be unfair if only you confessed first so this time i want you to experience it too although what’s done has already been done but shushh this is ur first time knowing and reading it okayy?
+  </p>
+
+  <div class="button-row">
+    <button onclick="openLetter()">Okaayyy ♡</button>
+    <button onclick="stayHere()">Nahh</button>
+  </div>
+</section>
+
+<!-- Letter -->
+<section id="letterScreen" class="screen">
+  <div class="paper">
+    <h2>♡</h2>
+
+    <div class="letter-paragraph">
+      [Your letter will go here.]
+    </div>
+
+  </div>
+  <button style="margin-top:35px" onclick="showScreen('endingScreen')">
+    ♡
+  </button>
+</section>
+
+<!-- Ending -->
+<section id="endingScreen" class="screen">
+  <p>And that's my little confession to you. ♡</p>
+</section>
+
+<!-- Music -->
+<audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" class="music-button" onclick="toggleMusic()">♫</button>
+
+<script>
+let pin = "";
+const correctPin = "0401";
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function pressNumber(number) {
+  if (pin.length >= 4) return;
+
+  pin += number;
+  document.getElementById("pinDisplay").textContent =
+    "● ".repeat(pin.length);
+
+  if (pin.length === 4) {
+    setTimeout(checkPin, 250);
+  }
+}
+
+function clearPin() {
+  pin = "";
+  document.getElementById("pinDisplay").textContent = "";
+  document.getElementById("pinError").textContent = "";
+}
+
+function checkPin() {
+  if (pin === correctPin) {
+    showScreen("messageScreen");
+  } else if (pin.length === 4) {
+    document.getElementById("pinError").textContent =
+      "try again ♡";
+    pin = "";
+    document.getElementById("pinDisplay").textContent = "";
+  }
+}
+
+function stayHere() {
+  // Keeps her on the message screen.
+}
+
+function openLetter() {
+  showScreen("letterScreen");
+
+  const music = document.getElementById("backgroundMusic");
+  const musicButton = document.getElementById("musicButton");
+
+  musicButton.style.display = "block";
+  music.play().catch(() => {
+    musicButton.textContent = "♫";
+  });
+
+  revealParagraphs();
+}
+
+function revealParagraphs() {
+  const paragraphs = document.querySelectorAll(".letter-paragraph");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  paragraphs.forEach(paragraph => observer.observe(paragraph));
+}
+
+function toggleMusic() {
+  const music = document.getElementById("backgroundMusic");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play();
+    button.textContent = "♫";
+  } else {
+    music.pause();
+    button.textContent = "♪";
+  }
+}
+</script>
+
+</body>
+</html>
+
